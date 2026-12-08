@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring Enterprise and Cloud Academy</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">SPRING • BOOT • AI • AWS • AZURE • JAVA SDKs</p>
+      <h1>Spring Enterprise and Cloud Academy</h1>
+      <p class="subtitle">Framework internals → Java application → cloud identity and SDK integration</p>
+    </div>
+    <button id="quit" class="danger">Quit</button>
+  </header>
+  <main>
+    <aside>
+      <label>Learning track<select id="track"></select></label>
+      <div class="track-note" id="track-note"></div>
+      <label>Group<select id="group"></select></label>
+      <label>Search<input id="search" type="search" placeholder="Boot, proxy, S3, Managed Identity, RAG…"></label>
+      <button id="clear-filters" class="wide">Clear filters</button>
+      <div class="topic-list" id="topics"></div>
+      <div class="progress" id="progress"></div>
+    </aside>
+    <section class="lesson">
+      <div class="lesson-top">
+        <div><span class="pill" id="level"></span><span class="pill" id="track-pill"></span><span class="pill" id="topic-position"></span></div>
+        <nav><button id="previous">← Back</button><button id="next">Next →</button></nav>
+      </div>
+      <div class="empty-state" id="empty-state" hidden><h2>No matching topic</h2><p>Clear filters or select another Spring/cloud track.</p><button id="empty-clear" class="primary">Clear filters</button></div>
+      <div id="lesson-content">
+        <p class="track" id="group-title"></p>
+        <h2 id="title">Choose a topic</h2>
+        <div class="quick-grid">
+          <article><h3>What is it?</h3><p id="quick-what"></p></article>
+          <article><h3>Why use it?</h3><p id="quick-why"></p></article>
+          <article><h3>How Java/Spring uses it?</h3><p id="quick-how"></p></article>
+          <article><h3>What to avoid?</h3><p id="quick-avoid"></p></article>
+        </div>
+        <div class="diagram-card">
+          <div class="code-head"><h3>Spring and cloud architecture diagram</h3><button id="copy-diagram">Copy diagram</button></div>
+          <svg id="diagram" viewBox="0 0 1000 300" aria-label="Spring architecture diagram"></svg>
+        </div>
+        <div class="columns">
+          <article><h3>Concept</h3><p id="concept"></p></article>
+          <article><h3>Usage</h3><p id="usage"></p></article>
+        </div>
+        <article class="internals"><h3>Spring / SDK internals</h3><p id="internals"></p></article>
+        <article class="caution"><h3>Production caution</h3><p id="caution"></p></article>
+        <article class="interview"><h3>Interview angle</h3><p id="interview"></p></article>
+        <div class="code-head"><h3>Java / Spring example</h3><div><button id="copy-java">Copy Java</button><button id="studied">Mark studied</button></div></div>
+        <pre><code id="java-code"></code></pre>
+        <div class="code-head"><h3>Configuration / cloud setup</h3><button id="copy-config">Copy config</button></div>
+        <pre><code id="configuration"></code></pre>
+        <div class="review"><label>Self-review confidence<select id="rating"><option value="1">1 - Fundamentals</option><option value="2">2 - Understand</option><option value="3" selected>3 - Implement</option><option value="4">4 - Troubleshoot</option><option value="5">5 - Architect</option></select></label><button id="record-review">Record review</button></div>
+        <a id="source" target="_blank" rel="noopener">Official reference</a>
+      </div>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
