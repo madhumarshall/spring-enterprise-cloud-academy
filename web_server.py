@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 
 from academy_tools import ProgressStore
 from catalog import SpringCatalog, TRACKS
+from updates import update_checker
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
@@ -20,6 +21,7 @@ class SpringServer(ThreadingHTTPServer):
         super().__init__(address, SpringHandler)
         self.catalog = SpringCatalog()
         self.progress = ProgressStore(ROOT)
+        self.updates = update_checker(ROOT)
 
 
 class SpringHandler(BaseHTTPRequestHandler):
@@ -44,6 +46,9 @@ class SpringHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/progress":
             self.json_response(200, self.server.progress.load())
+            return
+        if path == "/api/latest-updates":
+            self.json_response(200, self.server.updates.snapshot())
             return
         if path in {"/", "/index.html"}:
             self.file(STATIC / "index.html")
@@ -78,6 +83,9 @@ class SpringHandler(BaseHTTPRequestHandler):
                 self.json_response(200, self.server.progress.mark_studied(track, topic_id))
             else:
                 self.json_response(200, self.server.progress.mark_reviewed(track, topic_id, int(body.get("rating", 3))))
+            return
+        if path == "/api/latest-updates/refresh":
+            self.json_response(200, self.server.updates.check())
             return
         if path == "/api/quit":
             self.json_response(200, {"ok": True})

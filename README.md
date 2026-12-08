@@ -191,3 +191,18 @@ python -m unittest discover -s C:\Agents\Spring\tests -v
 No third-party Python package is required. Java snippets illustrate application
 integration; provider credentials, dependency versions and cloud infrastructure
 must be configured only in an authorized target environment.
+
+## Latest Updates capability
+
+Choose **Latest Updates** in the terminal or browser, or run `python runManually.py --latest`. The no-dependency checker visits a small bounded set of official HTTPS project/documentation pages, records checked-at UTC time and fingerprints in ignored `.data/latest-updates.json`, and labels each source **ONLINE** or **FALLBACK**. Each result explains why it matters and what to learn next; `--latest-cache` is explicitly offline.
+
+Official URLs checked:
+
+- https://spring.io/projects/spring-boot
+- https://docs.spring.io/spring-framework/reference/
+- https://spring.io/projects/spring-security
+- https://spring.io/projects/spring-data
+- https://spring.io/projects/spring-cloud
+- https://docs.spring.io/spring-ai/reference/
+
+Content fingerprints detect only that an official page changed. They are not a release parser, compatibility matrix or feature summary. When network/TLS is unavailable, cached or bundled metadata remains visible without claiming that it is current. Use the linked official migration, support and compatibility pages before changing dependencies.

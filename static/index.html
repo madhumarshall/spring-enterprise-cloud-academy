@@ -13,7 +13,10 @@
       <h1>Spring Enterprise and Cloud Academy</h1>
       <p class="subtitle">Framework internals → Java application → cloud identity and SDK integration</p>
     </div>
-    <button id="quit" class="danger">Quit</button>
+    <div class="header-actions">
+      <button id="latest-updates">Latest Updates</button>
+      <button id="quit" class="danger">Quit</button>
+    </div>
   </header>
   <main>
     <aside>
@@ -60,6 +63,12 @@
       </div>
     </section>
   </main>
+  <dialog id="latest-dialog">
+    <div class="dialog-head"><h2>Latest Updates</h2><button id="close-latest">Close</button></div>
+    <p>Official-source reachability and content fingerprints only. Exact release versions and feature claims must be verified on the linked page.</p>
+    <button id="refresh-latest" class="primary">Check official URLs</button>
+    <div id="latest-results"></div>
+  </dialog>
   <div id="toast" role="status"></div>
   <script src="/static/app.js"></script>
 </body>

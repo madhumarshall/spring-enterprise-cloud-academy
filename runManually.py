@@ -16,6 +16,8 @@ sys.path.insert(0, str(ROOT))
 
 from academy_tools import ProgressStore, copy_text
 from catalog import SpringCatalog, TRACKS, Topic
+from latest_updates import print_updates
+from updates import update_checker
 
 BACK, NEXT, PREVIOUS, QUIT = "__back__", "__next__", "__previous__", "__quit__"
 COLORS = {"reset":"\033[0m","bold":"\033[1m","cyan":"\033[96m","green":"\033[92m","yellow":"\033[93m","red":"\033[91m","magenta":"\033[95m"}
@@ -77,6 +79,7 @@ class SpringApp:
     def __init__(self) -> None:
         self.catalog = SpringCatalog()
         self.progress = ProgressStore(ROOT)
+        self.updates = update_checker(ROOT)
 
     def lesson(self, topic: Topic) -> None:
         heading(topic.title)
@@ -160,16 +163,20 @@ class SpringApp:
         selected = menu(f"Search: {query}", [(f"{TRACKS[t.track]['title']} | {t.group} | {t.title}", t) for t in matches[:160]])
         return self.topic_screen(selected) if isinstance(selected, Topic) else selected
 
+    def latest_updates(self, refresh: bool = True) -> None:
+        print_updates("Latest Updates - Spring official documentation and release sources", self.updates.check() if refresh else self.updates.snapshot())
+
     def start(self) -> int:
         while True:
             selected = menu(
                 "Spring, Spring Boot, Cloud and AI Academy",
-                [(f"{meta['title']} - {meta['summary']}", track) for track, meta in TRACKS.items()] + [("Search all topics", "search")],
+                [(f"{meta['title']} - {meta['summary']}", track) for track, meta in TRACKS.items()] + [("Search all topics", "search"), ("Latest Updates", "latest")],
                 back=False,
             )
             if selected == QUIT: return 0
             if selected == "search":
                 if self.search() == QUIT: return 0
+            elif selected == "latest": self.latest_updates(refresh=True)
             elif self.track_screen(selected) == QUIT: return 0
 
 
@@ -182,12 +189,17 @@ def arguments() -> argparse.ArgumentParser:
     parser.add_argument("--copy-java", action="store_true")
     parser.add_argument("--copy-config", action="store_true")
     parser.add_argument("--progress", action="store_true")
+    parser.add_argument("--latest", action="store_true", help="check bounded official documentation/release URLs")
+    parser.add_argument("--latest-cache", action="store_true", help="show cached/bundled update metadata without network access")
     return parser
 
 
 def main() -> int:
     args = arguments().parse_args()
     app = SpringApp()
+    if args.latest or args.latest_cache:
+        app.latest_updates(refresh=args.latest)
+        return 0
     if args.progress:
         print(app.progress.load())
         return 0
